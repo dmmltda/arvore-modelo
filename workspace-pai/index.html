@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Produto base da arvore-modelo — Ecossistema SaaS DATI">
+  <title>Produto Base — DATI</title>
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS base (ordem importa) -->
+  <link rel="stylesheet" href="src/css/variables.css">
+  <link rel="stylesheet" href="config/theme.css">
+  <link rel="stylesheet" href="src/css/global.css">
+  <link rel="stylesheet" href="src/css/layout.css">
+  <link rel="stylesheet" href="src/css/components.css">
+</head>
+<body>
+
+  <!-- ── Sidebar ──────────────────────────────────────────────────────── -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-brand">
+      <span class="sidebar-logo">🌳</span>
+      <span class="sidebar-nome">Árvore Modelo</span>
+    </div>
+    <nav id="menu-nav" class="sidebar-nav">
+      <!-- Gerado dinamicamente pelo navigation.js com base em config/menu.json -->
+    </nav>
+    <div class="sidebar-footer">
+      <div id="user-info" class="sidebar-usuario">
+        <!-- Preenchido pelo auth.js -->
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Layout principal ─────────────────────────────────────────────── -->
+  <div class="layout-principal">
+
+    <!-- Topbar -->
+    <header id="topbar" class="topbar">
+      <div class="topbar-esquerda">
+        <button id="btn-toggle-sidebar" class="btn-icon" title="Recolher sidebar">
+          <span class="icone">☰</span>
+        </button>
+        <h1 id="pagina-titulo" class="topbar-titulo">Dashboard</h1>
+      </div>
+      <div class="topbar-direita">
+        <div id="notificacoes" class="topbar-notificacoes"></div>
+        <div id="user-menu" class="topbar-user"></div>
+      </div>
+    </header>
+
+    <!-- Conteúdo da página (injetado pelo router.js) -->
+    <main id="conteudo-principal" class="conteudo-principal">
+      <!-- Loading inicial -->
+      <div id="loading-inicial" class="loading-tela">
+        <div class="loading-spinner"></div>
+        <p>Carregando...</p>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ── Modais globais ────────────────────────────────────────────────── -->
+  <div id="modal-container"></div>
+
+  <!-- ── Toasts / Notificações ────────────────────────────────────────── -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ── Scripts ──────────────────────────────────────────────────────── -->
+  <!-- Clerk — autenticação (substitua pela sua publishable key) -->
+  <script
+    async
+    crossorigin="anonymous"
+    data-clerk-publishable-key="pk_test_SUBSTITUA_SUA_CHAVE_AQUI"
+    src="https://clerk.example.com/npm/@clerk/clerk-js@latest/dist/clerk.browser.js"
+    type="text/javascript"
+  ></script>
+
+  <!-- App principal (ESM) -->
+  <script type="module" src="src/js/app.js"></script>
+
+</body>
+</html>

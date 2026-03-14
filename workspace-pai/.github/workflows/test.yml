@@ -1,0 +1,72 @@
+# Workflow: CI — Testes Automáticos
+# Executa testes a cada push ou pull request para a branch main.
+# Garante que o código está funcionando antes de fazer deploy.
+
+name: CI — Testes
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Rodar Testes
+    runs-on: ubuntu-latest
+
+    services:
+      # Banco de dados PostgreSQL para testes
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: test_user
+          POSTGRES_PASSWORD: test_password
+          POSTGRES_DB: test_db
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+
+    steps:
+      # 1. Checkout do código
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      # 2. Configurar Node.js
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      # 3. Instalar dependências
+      - name: Instalar dependências
+        run: npm ci
+
+      # 4. Configurar variáveis de ambiente de teste
+      - name: Configurar .env de teste
+        run: |
+          cp .env.example .env
+          echo "DATABASE_URL=postgresql://test_user:test_password@localhost:5432/test_db" >> .env
+          echo "NODE_ENV=test" >> .env
+
+      # 5. Rodar migrations do Prisma
+      - name: Rodar migrations
+        run: npx prisma migrate deploy
+        env:
+          DATABASE_URL: postgresql://test_user:test_password@localhost:5432/test_db
+
+      # 6. Buildar o projeto (lint + type check)
+      - name: Verificar código
+        run: npm run lint --if-present
+
+      # 7. Rodar testes
+      - name: Rodar testes
+        run: npm test --if-present
+        env:
+          DATABASE_URL: postgresql://test_user:test_password@localhost:5432/test_db
+          NODE_ENV: test

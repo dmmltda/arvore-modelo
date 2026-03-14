@@ -1,0 +1,34 @@
+{
+  "_comentario": "Arquivo de configuração base do produto. Cada produto derivado da arvore-modelo sobrescreve estes valores.",
+  "produto": {
+    "nome": "Produto Base",
+    "slug": "produto-base",
+    "versao": "1.0.0",
+    "descricao": "Descrição do produto derivado da arvore-modelo",
+    "logo": "/assets/logo.svg",
+    "favicon": "/assets/favicon.ico"
+  },
+  "autenticacao": {
+    "provedor": "clerk",
+    "clerkPublishableKey": "",
+    "redirecionamentoAposLogin": "/dashboard",
+    "redirecionamentoAposLogout": "/"
+  },
+  "banco_de_dados": {
+    "provedor": "postgresql",
+    "plataforma": "railway"
+  },
+  "servicos_ativos": {
+    "gabi": false,
+    "whatsapp": false,
+    "dashboard": false,
+    "relatorios": false,
+    "tabelas": false
+  },
+  "funcionalidades": {
+    "multiTenant": true,
+    "convites": true,
+    "auditoria": true,
+    "permissoes": true
+  }
+}

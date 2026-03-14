@@ -1,0 +1,47 @@
+// gabi-schema.prisma
+// Schema Prisma do Serviço GABI.
+// Modela conversas, interações e contextos da assistente de IA.
+//
+// Mesclar com o schema principal antes das migrations:
+//   cat ../workspace-pai/prisma/schema.prisma gabi-schema.prisma > prisma/schema-completo.prisma
+
+// ─── Conversa GABI ────────────────────────────────────────────────────────────
+
+model GabiConversa {
+  id            String   @id @default(cuid())
+  organizacaoId String   @map("organizacao_id")
+  usuarioId     String   @map("usuario_id")
+  titulo        String?
+  contexto      Json?    // Metadados de contexto da conversa
+  ativa         Boolean  @default(true)
+  criadoEm     DateTime  @default(now()) @map("criado_em")
+  atualizadoEm DateTime  @updatedAt @map("atualizado_em")
+
+  interacoes    GabiInteracao[]
+
+  @@index([organizacaoId, usuarioId])
+  @@map("gabi_conversas")
+}
+
+// ─── Interação GABI ───────────────────────────────────────────────────────────
+
+model GabiInteracao {
+  id               String   @id @default(cuid())
+  organizacaoId    String   @map("organizacao_id")
+  usuarioId        String   @map("usuario_id")
+  conversaId       String?  @map("conversa_id")
+
+  mensagemUsuario  String   @map("mensagem_usuario") @db.Text
+  respostaGabi     String   @map("resposta_gabi") @db.Text
+
+  contexto         Json?    // Contexto adicional enviado junto com a mensagem
+  tokens           Int?     // Tokens consumidos na chamada à API de IA
+  modeloIA         String?  @map("modelo_ia") // ex: "gpt-4o", "gemini-pro"
+
+  criadoEm         DateTime @default(now()) @map("criado_em")
+
+  conversa         GabiConversa? @relation(fields: [conversaId], references: [id])
+
+  @@index([organizacaoId, conversaId])
+  @@map("gabi_interacoes")
+}

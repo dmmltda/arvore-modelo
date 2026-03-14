@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{PRODUCT_NAME}} — Convite</title>
+  <style>
+    /* Reset básico de email */
+    body { margin: 0; padding: 0; background-color: #F9FAFB; font-family: 'Segoe UI', Arial, sans-serif; }
+    .container { max-width: 600px; margin: 40px auto; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.07); }
+    .header { background: linear-gradient(135deg, #4F46E5, #7C3AED); padding: 40px 32px; text-align: center; }
+    .header img { height: 40px; margin-bottom: 16px; }
+    .header h1 { color: #ffffff; font-size: 24px; margin: 0; font-weight: 700; }
+    .body { padding: 40px 32px; }
+    .body p { color: #374151; font-size: 16px; line-height: 1.6; margin: 0 0 16px; }
+    .destaque { background: #EEF2FF; border-radius: 8px; padding: 16px 20px; margin: 24px 0; }
+    .destaque p { margin: 0; color: #4F46E5; font-weight: 600; font-size: 14px; }
+    .btn { display: block; width: fit-content; margin: 32px auto; background: #4F46E5; color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 8px; font-size: 16px; font-weight: 600; }
+    .aviso { color: #9CA3AF; font-size: 13px; text-align: center; margin-top: 24px; }
+    .footer { background: #F9FAFB; padding: 24px 32px; text-align: center; border-top: 1px solid #E5E7EB; }
+    .footer p { color: #9CA3AF; font-size: 12px; margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Cabeçalho com logo e título -->
+    <div class="header">
+      <h1>Você foi convidado!</h1>
+    </div>
+
+    <!-- Corpo do email -->
+    <div class="body">
+      <p>Olá, <strong>{{NOME_CONVIDADO}}</strong>!</p>
+
+      <p><strong>{{NOME_QUEM_CONVIDOU}}</strong> convidou você para fazer parte da organização <strong>{{NOME_ORGANIZACAO}}</strong> no {{PRODUCT_NAME}}.</p>
+
+      <div class="destaque">
+        <p>📧 Você foi convidado como: <strong>{{PAPEL}}</strong></p>
+      </div>
+
+      <p>Clique no botão abaixo para aceitar o convite e criar sua conta. Este link é válido por <strong>7 dias</strong>.</p>
+
+      <a href="{{LINK_CONVITE}}" class="btn">Aceitar Convite</a>
+
+      <p class="aviso">Caso não consiga clicar no botão, copie e cole o link abaixo no seu navegador:</p>
+      <p class="aviso" style="word-break: break-all;">{{LINK_CONVITE}}</p>
+
+      <p>Se você não esperava este convite, pode ignorar este email com segurança.</p>
+    </div>
+
+    <!-- Rodapé -->
+    <div class="footer">
+      <p>© {{ANO}} {{PRODUCT_NAME}} · Todos os direitos reservados</p>
+      <p>Este é um email automático, não responda.</p>
+    </div>
+  </div>
+</body>
+</html>

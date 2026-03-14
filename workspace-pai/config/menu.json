@@ -1,0 +1,46 @@
+{
+  "_comentario": "Define a estrutura de navegação do menu lateral. Cada produto pode adicionar ou remover itens conforme necessário.",
+  "menu": [
+    {
+      "id": "dashboard",
+      "label": "Dashboard",
+      "icone": "grid",
+      "rota": "/dashboard",
+      "permissao": null,
+      "ativo": true
+    },
+    {
+      "id": "usuarios",
+      "label": "Usuários",
+      "icone": "users",
+      "rota": "/usuarios",
+      "permissao": "admin",
+      "ativo": true
+    },
+    {
+      "id": "memberships",
+      "label": "Memberships",
+      "icone": "shield",
+      "rota": "/memberships",
+      "permissao": "admin",
+      "ativo": true
+    },
+    {
+      "id": "configuracoes",
+      "label": "Configurações",
+      "icone": "settings",
+      "rota": "/configuracoes",
+      "permissao": "admin",
+      "ativo": true
+    }
+  ],
+  "rodape": [
+    {
+      "id": "suporte",
+      "label": "Suporte",
+      "icone": "help-circle",
+      "rota": "/suporte",
+      "permissao": null
+    }
+  ]
+}

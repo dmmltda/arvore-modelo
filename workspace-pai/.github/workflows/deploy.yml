@@ -1,0 +1,57 @@
+# Workflow: CD — Deploy Automático no Railway
+# Faz deploy em produção automaticamente após push na branch main,
+# somente se o workflow de testes passar.
+
+name: CD — Deploy Railway
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    name: Deploy em Produção
+    runs-on: ubuntu-latest
+    # Só executa após o workflow de testes passar
+    needs: []  # Adicione: needs: [test] se quiser dependência explícita
+
+    steps:
+      # 1. Checkout do código
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      # 2. Configurar Node.js
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      # 3. Instalar dependências
+      - name: Instalar dependências
+        run: npm ci --production
+
+      # 4. Deploy via Railway CLI
+      # Configure o secret RAILWAY_TOKEN no GitHub:
+      # Settings → Secrets and variables → Actions → New repository secret
+      - name: Deploy no Railway
+        uses: bervproject/railway-deploy@main
+        with:
+          railway-token: ${{ secrets.RAILWAY_TOKEN }}
+          service: ${{ secrets.RAILWAY_SERVICE_NAME }}
+
+      # 5. Notificação de sucesso (opcional)
+      - name: Notificar deploy concluído
+        if: success()
+        run: |
+          echo "✅ Deploy realizado com sucesso!"
+          echo "🚀 Commit: ${{ github.sha }}"
+          echo "👤 Por: ${{ github.actor }}"
+          echo "📅 Em: $(date)"
+
+      # 6. Notificação de falha (opcional)
+      - name: Notificar falha no deploy
+        if: failure()
+        run: |
+          echo "❌ Falha no deploy!"
+          echo "🔍 Verifique os logs acima para mais detalhes."

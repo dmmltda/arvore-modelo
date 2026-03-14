@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notificação — {{PRODUCT_NAME}}</title>
+  <style>
+    body { margin: 0; padding: 0; background-color: #F9FAFB; font-family: 'Segoe UI', Arial, sans-serif; }
+    .container { max-width: 600px; margin: 40px auto; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.07); }
+    .header { background: #1E1E2E; padding: 24px 32px; display: flex; align-items: center; }
+    .header h2 { color: #CDD6F4; font-size: 20px; margin: 0; font-weight: 600; }
+    .badge { display: inline-block; background: #4F46E5; color: white; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; text-transform: uppercase; margin-right: 12px; }
+    .body { padding: 32px; }
+    .body p { color: #374151; font-size: 16px; line-height: 1.6; margin: 0 0 16px; }
+    .card { border: 1px solid #E5E7EB; border-radius: 8px; padding: 20px; margin: 20px 0; }
+    .card-titulo { font-weight: 600; color: #111827; font-size: 15px; margin-bottom: 6px; }
+    .card-descricao { color: #6B7280; font-size: 14px; }
+    .btn { display: block; width: fit-content; margin: 24px auto; background: #4F46E5; color: #ffffff; text-decoration: none; padding: 12px 28px; border-radius: 8px; font-size: 15px; font-weight: 600; }
+    .footer { background: #F9FAFB; padding: 20px 32px; text-align: center; border-top: 1px solid #E5E7EB; }
+    .footer p { color: #9CA3AF; font-size: 12px; margin: 0 0 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <span class="badge">{{TIPO_NOTIFICACAO}}</span>
+      <h2>{{TITULO_NOTIFICACAO}}</h2>
+    </div>
+
+    <div class="body">
+      <p>Olá, <strong>{{NOME}}</strong>!</p>
+      <p>{{MENSAGEM_PRINCIPAL}}</p>
+
+      <!-- Card com detalhes da notificação -->
+      <div class="card">
+        <div class="card-titulo">{{CARD_TITULO}}</div>
+        <div class="card-descricao">{{CARD_DESCRICAO}}</div>
+      </div>
+
+      <p>{{MENSAGEM_COMPLEMENTAR}}</p>
+
+      <a href="{{URL_ACAO}}" class="btn">{{TEXTO_BOTAO}}</a>
+    </div>
+
+    <div class="footer">
+      <p>Você está recebendo este email porque é membro de <strong>{{NOME_ORGANIZACAO}}</strong>.</p>
+      <p>© {{ANO}} {{PRODUCT_NAME}} · <a href="{{URL_CANCELAR_NOTIFICACOES}}" style="color: #9CA3AF;">Cancelar notificações</a></p>
+    </div>
+  </div>
+</body>
+</html>

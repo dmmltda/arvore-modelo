@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bem-vindo ao {{PRODUCT_NAME}}!</title>
+  <style>
+    body { margin: 0; padding: 0; background-color: #F9FAFB; font-family: 'Segoe UI', Arial, sans-serif; }
+    .container { max-width: 600px; margin: 40px auto; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.07); }
+    .header { background: linear-gradient(135deg, #10B981, #059669); padding: 40px 32px; text-align: center; }
+    .header h1 { color: #ffffff; font-size: 24px; margin: 0; font-weight: 700; }
+    .header p { color: rgba(255,255,255,0.85); font-size: 16px; margin: 8px 0 0; }
+    .body { padding: 40px 32px; }
+    .body p { color: #374151; font-size: 16px; line-height: 1.6; margin: 0 0 16px; }
+    .passos { background: #F9FAFB; border-radius: 8px; padding: 24px; margin: 24px 0; }
+    .passo { display: flex; align-items: flex-start; margin-bottom: 16px; }
+    .passo:last-child { margin-bottom: 0; }
+    .passo-numero { background: #10B981; color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0; margin-right: 12px; margin-top: 2px; }
+    .passo-texto { color: #374151; font-size: 15px; }
+    .btn { display: block; width: fit-content; margin: 32px auto; background: #10B981; color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 8px; font-size: 16px; font-weight: 600; }
+    .footer { background: #F9FAFB; padding: 24px 32px; text-align: center; border-top: 1px solid #E5E7EB; }
+    .footer p { color: #9CA3AF; font-size: 12px; margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🎉 Bem-vindo, {{NOME}}!</h1>
+      <p>Sua conta no {{PRODUCT_NAME}} está pronta.</p>
+    </div>
+
+    <div class="body">
+      <p>Olá, <strong>{{NOME}}</strong>! Estamos muito felizes em tê-lo conosco.</p>
+      <p>Você agora faz parte da organização <strong>{{NOME_ORGANIZACAO}}</strong>. Veja como começar:</p>
+
+      <div class="passos">
+        <div class="passo">
+          <div class="passo-numero">1</div>
+          <div class="passo-texto"><strong>Acesse o painel</strong> — Explore o dashboard e conheça todas as funcionalidades disponíveis para sua equipe.</div>
+        </div>
+        <div class="passo">
+          <div class="passo-numero">2</div>
+          <div class="passo-texto"><strong>Complete seu perfil</strong> — Adicione sua foto e informações para que sua equipe possa te identificar facilmente.</div>
+        </div>
+        <div class="passo">
+          <div class="passo-numero">3</div>
+          <div class="passo-texto"><strong>Convide sua equipe</strong> — Adicione outros membros para colaborar em tempo real.</div>
+        </div>
+      </div>
+
+      <a href="{{URL_PRODUTO}}" class="btn">Acessar Agora →</a>
+
+      <p>Qualquer dúvida, estamos sempre disponíveis para ajudar.</p>
+      <p>Bom trabalho! 🚀</p>
+    </div>
+
+    <div class="footer">
+      <p>© {{ANO}} {{PRODUCT_NAME}} · Todos os direitos reservados</p>
+    </div>
+  </div>
+</body>
+</html>

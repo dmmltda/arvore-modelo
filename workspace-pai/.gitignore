@@ -1,0 +1,60 @@
+# ─── Arquivos sensíveis ───────────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ─── Dependências ─────────────────────────────────────────────────────────────
+node_modules/
+.npm
+
+# ─── Build ────────────────────────────────────────────────────────────────────
+dist/
+build/
+.next/
+out/
+
+# ─── Prisma ───────────────────────────────────────────────────────────────────
+# Manter as migrations, ignorar cliente gerado
+prisma/generated/
+# Não ignorar: prisma/schema.prisma, prisma/migrations/
+
+# ─── Logs ─────────────────────────────────────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ─── Sistema Operacional ───────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ─── IDE / Editores ───────────────────────────────────────────────────────────
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# ─── Testes ───────────────────────────────────────────────────────────────────
+coverage/
+.nyc_output/
+junit.xml
+
+# ─── Temporários ──────────────────────────────────────────────────────────────
+tmp/
+temp/
+*.tmp
+*.bak
+
+# ─── Railway ──────────────────────────────────────────────────────────────────
+.railway/

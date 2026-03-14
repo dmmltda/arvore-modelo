@@ -1,0 +1,109 @@
+// Prisma Schema - arvore-modelo / workspace-pai
+// Schema base do ecossistema. Contém os modelos core reutilizados por todos os produtos.
+// Cada serviço (servico-gabi, servico-dashboard, etc.) possui seu próprio schema parcial.
+// Em produção, os schemas são mesclados via Prisma prisma-merge ou schema multi-schema.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Organização ─────────────────────────────────────────────────────────────
+// Representa uma organização (tenant) no sistema multi-tenant gerenciado pelo Clerk.
+
+model Organizacao {
+  id        String   @id @default(cuid())
+  clerkOrgId String  @unique @map("clerk_org_id")
+  nome      String
+  slug      String   @unique
+  plano     String   @default("free")
+  ativo     Boolean  @default(true)
+  criadoEm  DateTime @default(now()) @map("criado_em")
+  atualizadoEm DateTime @updatedAt @map("atualizado_em")
+
+  membros   Membro[]
+  convites  Convite[]
+  logs      LogAuditoria[]
+
+  @@map("organizacoes")
+}
+
+// ─── Usuário ──────────────────────────────────────────────────────────────────
+// Espelho local do usuário Clerk. Mantido sincronizado via webhook.
+
+model Usuario {
+  id         String   @id @default(cuid())
+  clerkUserId String  @unique @map("clerk_user_id")
+  email      String   @unique
+  nome       String
+  avatarUrl  String?  @map("avatar_url")
+  criadoEm  DateTime  @default(now()) @map("criado_em")
+  atualizadoEm DateTime @updatedAt @map("atualizado_em")
+
+  membros    Membro[]
+  logs       LogAuditoria[]
+
+  @@map("usuarios")
+}
+
+// ─── Membro ───────────────────────────────────────────────────────────────────
+// Relação entre Usuário e Organização. Inclui papel e permissões específicas.
+
+model Membro {
+  id           String     @id @default(cuid())
+  usuarioId    String     @map("usuario_id")
+  organizacaoId String    @map("organizacao_id")
+  papel        String     @default("member") // admin | member
+  permissoes   String[]   @default([])
+  ativo        Boolean    @default(true)
+  criadoEm     DateTime   @default(now()) @map("criado_em")
+  atualizadoEm DateTime   @updatedAt @map("atualizado_em")
+
+  usuario      Usuario    @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  organizacao  Organizacao @relation(fields: [organizacaoId], references: [id], onDelete: Cascade)
+
+  @@unique([usuarioId, organizacaoId])
+  @@map("membros")
+}
+
+// ─── Convite ──────────────────────────────────────────────────────────────────
+// Convites enviados para novos usuários ingressarem em uma organização.
+
+model Convite {
+  id           String     @id @default(cuid())
+  organizacaoId String    @map("organizacao_id")
+  email        String
+  papel        String     @default("member")
+  token        String     @unique
+  expiradoEm   DateTime   @map("expirado_em")
+  aceitoEm     DateTime?  @map("aceito_em")
+  criadoEm     DateTime   @default(now()) @map("criado_em")
+
+  organizacao  Organizacao @relation(fields: [organizacaoId], references: [id], onDelete: Cascade)
+
+  @@map("convites")
+}
+
+// ─── Log de Auditoria ─────────────────────────────────────────────────────────
+// Registra todas as ações importantes realizadas no sistema.
+
+model LogAuditoria {
+  id           String     @id @default(cuid())
+  organizacaoId String    @map("organizacao_id")
+  usuarioId    String?    @map("usuario_id")
+  acao         String     // ex: "usuario.criado", "membro.removido"
+  entidade     String?    // ex: "Usuario", "Membro"
+  entidadeId   String?    @map("entidade_id")
+  detalhes     Json?
+  ip           String?
+  criadoEm     DateTime   @default(now()) @map("criado_em")
+
+  organizacao  Organizacao @relation(fields: [organizacaoId], references: [id], onDelete: Cascade)
+  usuario      Usuario?    @relation(fields: [usuarioId], references: [id], onDelete: SetNull)
+
+  @@map("logs_auditoria")
+}
